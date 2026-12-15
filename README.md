@@ -40,6 +40,14 @@ All doctors, patients and appointments shown are fictional.
 
 ![Form where a doctor sets weekly opening hours](docs/screenshots/opening-hours.png)
 
+**Admin: doctors and patients**
+
+![Admin page with a list of doctors, a form to add a doctor and a list of patients](docs/screenshots/admin.png)
+
+**On a phone**
+
+![Phone views of the doctor list, the free times and a patient's appointments](docs/screenshots/phone.png)
+
 ## How it works
 
 ```
