@@ -119,6 +119,19 @@ The 14 tests cover login, roles, free times, simultaneous bookings, privacy betw
 | POST, DELETE | `/api/admin/doctors`      | admin           |
 | GET, DELETE  | `/api/admin/patients`     | admin           |
 
+## Built with Claude
+
+I created the original fitness club app and decided what the rebuild should become. [Claude](https://claude.ai), Anthropic's AI assistant, supported the rebuild in December 2026:
+
+| Area                    | How Claude helped                                                                                   |
+|-------------------------|-----------------------------------------------------------------------------------------------------|
+| **Code**                | Wrote the new Angular frontend and the Express / MongoDB backend                                    |
+| **Feature integration** | Added doctor search, booking, opening hours, the admin area and secure login                        |
+| **AI feature**          | Connected the Claude API for the optional specialty suggestion                                      |
+| **Testing**             | Wrote the backend tests, checked the app in a browser and fixed the bugs found                      |
+| **Git and GitHub**      | Created the feature branch, commits and pushes, and updated `main`; I merged the rebuild through a pull request |
+| **Documentation**       | Wrote this README                                                                                   |
+
 ## Known limitations
 
 - No e-mail confirmation, password reset or appointment reminders
