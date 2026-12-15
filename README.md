@@ -20,6 +20,26 @@ This is a demo with fictional doctors. It is not intended for real patients or r
 - Add and remove doctors
 - View and delete patients
 
+## Screenshots
+
+All doctors, patients and appointments shown are fictional.
+
+**Find a doctor**
+
+![List of doctors with filters for specialty and name](docs/screenshots/find-a-doctor.png)
+
+**Choose a free time**
+
+![Weekly calendar of free times with one time selected](docs/screenshots/book-a-time.png)
+
+**Patient: appointments**
+
+![A patient's list of upcoming appointments](docs/screenshots/appointments.png)
+
+**Doctor: opening hours**
+
+![Form where a doctor sets weekly opening hours](docs/screenshots/opening-hours.png)
+
 ## How it works
 
 ```
