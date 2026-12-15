@@ -2,8 +2,6 @@
 
 A full-stack web app for booking doctor's appointments, built with **Angular**, **Node.js / Express** and **MongoDB**. Patients find a doctor and book a free time, doctors manage their opening hours and schedule, and an admin manages accounts.
 
-> **Project history:** This started as a fitness club booking app, developed during my M.Sc. Computer Science at IU International University of Applied Sciences (course DLMCSPSE01 – Project: Software Engineering). In December 2026 it was rebuilt as a doctor booking app, with AI coding assistance (Claude). The original version is still in the Git history.
-
 This is a demo with fictional doctors. It is not intended for real patients or real health data.
 
 ## Features
