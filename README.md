@@ -1,229 +1,131 @@
+# Doctor Booking Portal
 
-# Online Booking Portal
+A full-stack web app for booking doctor's appointments, built with **Angular**, **Node.js / Express** and **MongoDB**. Patients find a doctor and book a free time, doctors manage their opening hours and schedule, and an admin manages accounts.
 
-A full-stack web application for online registration, package booking and member management, built with **Angular**, **Node.js / Express** and **MongoDB**.
+> **Project history:** This started as a fitness club booking app, developed during my M.Sc. Computer Science at IU International University of Applied Sciences (course DLMCSPSE01 – Project: Software Engineering). In December 2026 it was rebuilt as a doctor booking app, with AI coding assistance (Claude). The original version is still in the Git history.
 
-Users can register, log in, browse and purchase service packages, apply coupons and manage their profile. Managers get an admin area to add, edit, search and remove members.
-
-> Developed as part of the M.Sc. Computer Science programme at IU International University of Applied Sciences (course DLMCSPSE01 – Project: Software Engineering).
-
----
-
-## Table of Contents
-
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [API Reference](#api-reference)
-- [Testing](#testing)
-- [Known Limitations](#known-limitations)
-- [Roadmap: AI Extensions](#roadmap-ai-extensions)
-- [Author](#author)
-
----
+This is a demo with fictional doctors. It is not intended for real patients or real health data.
 
 ## Features
 
-**For users**
-- Registration with e-mail availability check
-- Login with route protection (Angular route guards)
-- Personal profile page with editable details
-- Browse available service packages
-- Purchase packages, apply coupon codes and complete a payment step
-- Contact page
+**Patients**
+- Search doctors by specialty or name
+- See free 30-minute times for the next 30 days
+- Book and cancel appointments
+- Optional: describe a problem and get an AI suggestion for the right specialty
 
-**For managers (admin area)**
-- Dashboard with a list of all registered members
-- Add new members
-- Edit member information and assigned packages
-- Search members by name
-- Delete members
+**Doctors**
+- See and cancel their own appointments
+- Set their weekly opening hours
 
-**General**
-- Responsive UI with Bootstrap 5
-- Separate guards for logged-in users and administrators
-- Custom 404 page
+**Admin**
+- Add and remove doctors
+- View and delete patients
 
----
-
-## Tech Stack
-
-| Layer     | Technology                                  |
-|-----------|---------------------------------------------|
-| Frontend  | Angular 12, TypeScript 4.3, Bootstrap 5, RxJS |
-| Backend   | Node.js, Express 4, CORS, body-parser       |
-| Database  | MongoDB (official Node.js driver)           |
-| Testing   | Karma, Jasmine                              |
-| Tooling   | Angular CLI, nodemon                        |
-
----
-
-## Architecture
+## How it works
 
 ```
-┌──────────────────────┐      HTTP / JSON      ┌──────────────────────┐      ┌───────────┐
-│  Angular frontend    │  ───────────────────▶ │  Express REST API    │ ───▶ │  MongoDB  │
-│  localhost:4200      │  ◀─────────────────── │  localhost:3000      │ ◀─── │           │
-│  components, guards, │                       │  routes for users,   │      │  users    │
-│  services            │                       │  packages, payments  │      │           │
-└──────────────────────┘                       └──────────────────────┘      └───────────┘
+Angular 21  --HTTP/JSON-->  Express 5 API  -->  MongoDB
+                                 |
+                                 +-- optional -->  Claude API
 ```
 
-The Angular services (`users.service.ts`, `pack.service.ts`) call the REST API. The Express server handles requests and reads from and writes to MongoDB.
+| Folder / file                        | Purpose                                             |
+|--------------------------------------|-----------------------------------------------------|
+| `backend/src/app.js`                 | Connects routes, rate limits and error handling     |
+| `backend/src/auth.js`                | Password hashing, login tokens and role checks      |
+| `backend/src/slots.js`               | Calculates free times in clinic time (Europe/Berlin) |
+| `backend/src/db.js`                  | Database connection and unique indexes              |
+| `backend/src/validation.js`          | Checks all incoming data                            |
+| `backend/src/ai.js`                  | AI specialty suggestion                             |
+| `backend/src/routes/`                | API endpoints                                       |
+| `frontend/src/app/core/`             | API calls, login state and route guards             |
+| `frontend/src/app/pages/`            | One file per page                                   |
 
----
+### Design decisions
 
-## Project Structure
+- **No double booking:** A unique database index allows only one active appointment per doctor, date and time. Checking first and saving afterwards would not be enough, because two requests can arrive at the same moment. A test sends ten bookings at once and expects exactly one to succeed.
+- **Access control on the server:** Every protected request checks the login token and the user's role. The Angular route guards only hide pages.
+- **Careful use of AI:** The model may only return one of the listed specialties and an "urgent" flag. The backend validates the answer before using it. If the AI fails or no API key is set, patients choose a specialty themselves. The app tells patients that their text is sent to an AI service and does not store it.
 
-```
-├── backend/
-│   └── app.js                 # Express app: routes and database access
-├── server.js                  # Starts the HTTP server on port 3000
-├── src/
-│   └── app/
-│       ├── login/             # Login page
-│       ├── register/          # Registration page
-│       ├── userprofile/       # User profile
-│       ├── mempackages/       # Package overview
-│       ├── purchasepackages/  # Package purchase
-│       ├── payment/           # Payment step
-│       ├── coupondata/        # Coupon handling
-│       ├── manager/           # Admin dashboard
-│       ├── manageraddnewmember/
-│       ├── memberinfoedit/
-│       ├── navigationbar/  footer/  slide/  contact/  notfound/
-│       ├── auth.guard.ts      # Protects user routes
-│       ├── admin.guard.ts     # Protects admin routes
-│       ├── log.guard.ts
-│       ├── users.service.ts   # API calls for users
-│       └── pack.service.ts    # API calls for packages
-├── angular.json
-└── package.json
-```
+## Getting started
 
----
-
-## Getting Started
-
-### Prerequisites
-
-- [Node.js](https://nodejs.org/en) (LTS version)
-- Angular CLI:
-  ```bash
-  npm install -g @angular/cli
-  ```
-- A MongoDB database (local installation or MongoDB Atlas)
-
-### Installation
+You need [Node.js](https://nodejs.org) 22.22.3 or later (or 24.15 or later) and a MongoDB database (local or MongoDB Atlas).
 
 ```bash
-git clone https://github.com/kevinjose0015/<repository-name>.git
-cd <repository-name>
+git clone https://github.com/kevinjose2/Online-AI-Enabled-Doctor-Booking-Portal.git
+cd Online-AI-Enabled-Doctor-Booking-Portal/backend
 npm install
+cp .env.example .env
 ```
 
-### Configuration
-
-Set your MongoDB connection string as an environment variable instead of writing it into the code:
+Fill in `.env`, then create the admin and the demo doctors and start the API:
 
 ```bash
-# Windows (CMD)
-set MONGODB_URI=<your-connection-string>
-
-# macOS / Linux
-export MONGODB_URI=<your-connection-string>
-```
-
-### Run the application
-
-Open **two terminals**:
-
-**Terminal 1 – Backend**
-```bash
-node server.js
-```
-The API runs at `http://localhost:3000`.
-
-**Terminal 2 – Frontend**
-```bash
+npm run seed
 npm start
 ```
-The app runs at `http://localhost:4200`.
 
-> **Note:** The `start` script uses Windows `set` syntax for `NODE_OPTIONS=--openssl-legacy-provider`. On macOS or Linux, run `NODE_OPTIONS=--openssl-legacy-provider ng serve` instead.
-
----
-
-## API Reference
-
-| Method | Endpoint                   | Description                                   |
-|--------|----------------------------|-----------------------------------------------|
-| POST   | `/register`                | Register a new user                           |
-| POST   | `/login`                   | Log in a user                                 |
-| GET    | `/allusers`                | List all users (without passwords)            |
-| GET    | `/uemailcheck/:uemail`     | Check whether an e-mail is already registered |
-| GET    | `/getuser/:userid`         | Get a user by ID                              |
-| GET    | `/profile/:userid`         | Get a user's profile                          |
-| PUT    | `/cart`                    | Update a user's package and payment details   |
-| PUT    | `/updateuser`              | Update a user's profile                       |
-| DELETE | `/deleteuser/:userid`      | Delete a user                                 |
-| GET    | `/searchuser/:searchtxt`   | Search users by first name                    |
-
----
-
-## Testing
-
-Run the unit tests with Karma and Jasmine:
+In a second terminal, start the frontend:
 
 ```bash
+cd frontend
+npm install
+npm start
+```
+
+Open `http://localhost:4200`. Register to try the app as a patient. Demo doctors log in with their last name, for example `sahin@example.com`, and the `DEMO_DOCTOR_PASSWORD` from your `.env`.
+
+To run everything from one server, run `npm run build` in `frontend` and then `npm start` in `backend`. The app is then available at `http://localhost:3000`.
+
+### Settings (`backend/.env`)
+
+| Variable               | Required | Meaning                                              |
+|------------------------|----------|------------------------------------------------------|
+| `MONGODB_URI`          | yes      | Database connection string                           |
+| `JWT_SECRET`           | yes      | Random value with at least 32 characters             |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_DOCTOR_PASSWORD` | for seed | First accounts; passwords need at least 10 characters |
+| `DB_NAME`, `PORT`, `FRONTEND_ORIGIN` | no | Have default values                            |
+| `ANTHROPIC_API_KEY`    | no       | Switches on the AI suggestion                        |
+| `AI_MODEL`             | no       | Claude model, default `claude-haiku-5-5`             |
+
+## Tests
+
+With MongoDB running:
+
+```bash
+cd backend
 npm test
 ```
 
----
+The 14 tests cover login, roles, free times, simultaneous bookings, privacy between patients, the AI endpoint (with a replacement for the real model) and removing a doctor. They use a temporary database and delete it afterwards. There are no automated frontend tests yet.
 
-## Known Limitations
+## API
 
-This project was built for learning purposes. Before any production use, the following would need to change:
+| Method | Endpoint                        | Access          |
+|--------|---------------------------------|-----------------|
+| GET    | `/api/config`                   | everyone        |
+| POST   | `/api/auth/register`            | everyone        |
+| POST   | `/api/auth/login`               | everyone        |
+| GET    | `/api/auth/me`                  | logged in       |
+| GET    | `/api/doctors`                  | everyone        |
+| GET    | `/api/doctors/:id`              | everyone        |
+| GET    | `/api/doctors/:id/slots`        | everyone        |
+| GET, PUT | `/api/doctors/me/availability` | doctor         |
+| GET    | `/api/appointments`             | patient, doctor |
+| POST   | `/api/appointments`             | patient         |
+| POST   | `/api/appointments/:id/cancel`  | patient, doctor |
+| POST   | `/api/suggest-specialty`        | patient         |
+| POST, DELETE | `/api/admin/doctors`      | admin           |
+| GET, DELETE  | `/api/admin/patients`     | admin           |
 
-- **Authentication:** Passwords are stored without hashing, and the backend does not check tokens. A production version would use password hashing (e.g. bcrypt) and token-based authentication (e.g. JWT).
-- **Authorisation:** API routes are not protected on the server side. Route guards currently exist only in the Angular frontend.
-- **Configuration:** Secrets must be stored in environment variables, never in source code.
-- **Input validation:** Requests are not validated, and the search endpoint builds a regular expression directly from user input.
-- **Framework version:** Angular 12 is no longer supported and should be upgraded to a current version.
-- **Test coverage:** Only the default generated tests exist so far.
+## Known limitations
 
----
-
-## Roadmap: AI Extensions
-
-Planned extensions that use large language models (e.g. via the Claude API):
-
-1. **AI booking assistant**
-   A chat assistant that answers user questions about packages, prices and bookings in natural language, and guides users through the booking process.
-
-2. **Personalised package recommendations**
-   Suggest suitable packages based on a user's profile, goals and booking history.
-
-3. **AI insights for the manager dashboard**
-   Analyse member and booking data and generate plain-language summaries, such as trends in bookings, popular packages and members whose packages are about to expire.
-
-4. **Natural-language search for managers**
-   Let managers search members with questions like *"Show members whose package expires this month"* instead of exact name matches.
-
-5. **Automated communication**
-   Generate personalised reminder and follow-up e-mails, for example before a package expires.
-
-6. **Safety and reliability for AI features**
-   - Validate all model outputs against the database before showing them
-   - Keep personal data minimal and protected when sending it to an AI service (GDPR)
-   - Log AI actions and require manager approval for changes made by an AI agent
-
----
+- No e-mail confirmation, password reset or appointment reminders
+- The login token is kept in the browser's `sessionStorage`; a production app should consider HttpOnly cookies
+- The quality of the AI suggestions has not been evaluated
+- Real health data would need further work, including GDPR compliance, encryption and an audit log
 
 ## Author
 
-**Kevin Jose**
-M.Sc. Computer Science, IU International University of Applied Sciences
-[LinkedIn](<your-linkedin-url>) · [E-mail](mailto:<your-email>)
+**Kevin Jose**, M.Sc. Computer Science · [GitHub](https://github.com/kevinjose2)

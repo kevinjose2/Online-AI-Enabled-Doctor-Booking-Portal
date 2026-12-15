@@ -1,0 +1,61 @@
+import { Router } from 'express';
+import { requireAuth } from '../auth.js';
+import { addDays, slotsForDay } from '../slots.js';
+import { HttpError, SPECIALTIES, parse, parseId, schemas } from '../validation.js';
+
+const publicDoctor = ({ _id, name, specialty, bio }) => ({ id: _id, name, specialty, bio });
+
+export function doctorRoutes(ctx) {
+  const router = Router();
+  const doctors = ctx.db.collection('doctors');
+  const appointments = ctx.db.collection('appointments');
+
+  router.get('/', async (req, res) => {
+    const filter = SPECIALTIES.includes(req.query.specialty)
+      ? { specialty: req.query.specialty }
+      : {};
+    const list = await doctors.find(filter).sort({ name: 1 }).toArray();
+    res.json(list.map(publicDoctor));
+  });
+
+  // "/me" must come before "/:id", otherwise Express would read "me" as an id.
+  router.get('/me/availability', requireAuth(ctx, 'doctor'), async (req, res) => {
+    const doctor = await doctors.findOne({ userId: req.user._id });
+    if (!doctor) throw new HttpError(404, 'Doctor not found');
+    res.json({ availability: doctor.availability });
+  });
+
+  router.put('/me/availability', requireAuth(ctx, 'doctor'), async (req, res) => {
+    const { availability } = parse(schemas.availability, req.body);
+    await doctors.updateOne({ userId: req.user._id }, { $set: { availability } });
+    res.json({ availability });
+  });
+
+  router.get('/:id', async (req, res) => {
+    const doctor = await doctors.findOne({ _id: parseId(req.params.id) });
+    if (!doctor) throw new HttpError(404, 'Doctor not found');
+    res.json(publicDoctor(doctor));
+  });
+
+  router.get('/:id/slots', async (req, res) => {
+    const { from, days } = parse(schemas.slotQuery, req.query);
+    const doctor = await doctors.findOne({ _id: parseId(req.params.id) });
+    if (!doctor) throw new HttpError(404, 'Doctor not found');
+
+    const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
+    const booked = await appointments
+      .find({ doctorId: doctor._id, status: 'booked', date: { $in: dates } })
+      .project({ date: 1, time: 1 })
+      .toArray();
+    const taken = new Set(booked.map((a) => `${a.date} ${a.time}`));
+
+    res.json(
+      dates.map((date) => ({
+        date,
+        times: slotsForDay(doctor.availability, date).filter((t) => !taken.has(`${date} ${t}`)),
+      })),
+    );
+  });
+
+  return router;
+}
