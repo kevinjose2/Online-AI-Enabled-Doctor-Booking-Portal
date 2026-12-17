@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { hashPassword, requireAuth } from '../auth.js';
 import { createDoctor } from '../doctors.js';
+import { forgetPatient } from '../recommendations.js';
 import { HttpError, parse, parseId, schemas } from '../validation.js';
 
 export function adminRoutes(ctx) {
@@ -44,6 +45,7 @@ export function adminRoutes(ctx) {
     const { deletedCount } = await db.collection('users').deleteOne({ _id, role: 'patient' });
     if (!deletedCount) throw new HttpError(404, 'Patient not found');
     await db.collection('appointments').deleteMany({ patientId: _id });
+    await forgetPatient(db, _id);
     res.status(204).end();
   });
 

@@ -12,6 +12,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/appointments').then((m) => m.Appointments),
   },
   {
+    path: 'assistant',
+    canActivate: [allow('patient')],
+    loadComponent: () => import('./pages/assistant').then((m) => m.Assistant),
+  },
+  {
     path: 'availability',
     canActivate: [allow('doctor')],
     loadComponent: () => import('./pages/availability').then((m) => m.Availability),

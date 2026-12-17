@@ -9,15 +9,21 @@ import { Auth } from '../core/auth';
   template: `
     <h1>Find a doctor and book a free time</h1>
 
-    @if (aiEnabled() && auth.user()?.role === 'patient') {
+    @if (auth.user()?.role === 'patient') {
       <form class="panel" (ngSubmit)="suggest()">
         <label for="problem">Not sure which specialty you need?</label>
         <textarea id="problem" name="problem" rows="2" maxlength="500" [(ngModel)]="problem"
           placeholder="Describe the problem in a sentence"></textarea>
         <p class="hint">
-          Your text is sent to an AI service (Claude by Anthropic) and is not saved by this app. The
-          result is only a suggestion for a specialty, not a diagnosis.
+          A small AI model on our own server reads your text. It is not saved. The result is only a
+          suggestion for a specialty, not a diagnosis.
         </p>
+        @if (aiEnabled()) {
+          <label class="check">
+            <input type="checkbox" name="allowAi" [(ngModel)]="allowAi" />
+            If the model is unsure, also ask Claude by Anthropic (sends my text to them)
+          </label>
+        }
         <button [disabled]="problem.trim().length < 5 || asking()">
           {{ asking() ? 'Checking…' : 'Suggest a specialty' }}
         </button>
@@ -28,9 +34,18 @@ import { Auth } from '../core/auth';
           </p>
         }
         @if (suggested()) {
-          <p role="status">Suggested: <strong>{{ suggested() }}</strong>. The list below is filtered.</p>
+          <p role="status">Suggested: <strong>{{ suggested() }}</strong>. The list below is filtered.
+            @if (because().length) { <br />Words that mattered most: {{ because().join(', ') }} }
+            @if (source() === 'claude') { <br />Answered by Claude. }
+          </p>
+        }
+        @if (source() === 'unsure') {
+          <p role="status">
+            The model is not sure. Add a few more words, or start with General Practice.
+          </p>
         }
         @if (suggestError()) { <p class="error" role="alert">{{ suggestError() }}</p> }
+        @if (aiEnabled()) { <p><a routerLink="/assistant">Or let the booking assistant find a time</a></p> }
       </form>
     }
 
@@ -80,6 +95,9 @@ export class Home {
   error = signal('');
 
   problem = '';
+  allowAi = false;
+  because = signal<string[]>([]);
+  source = signal('');
   asking = signal(false);
   suggested = signal('');
   urgent = signal(false);
@@ -114,12 +132,15 @@ export class Home {
     this.asking.set(true);
     this.suggested.set('');
     this.urgent.set(false);
+    this.source.set('');
     this.suggestError.set('');
-    this.api.suggest(this.problem).subscribe({
+    this.api.suggest(this.problem, this.allowAi).subscribe({
       next: (r) => {
-        this.suggested.set(r.specialty);
+        this.suggested.set(r.specialty ?? '');
+        this.because.set(r.because);
+        this.source.set(r.source);
         this.urgent.set(r.urgent);
-        this.specialty.set(r.specialty);
+        this.specialty.set(r.specialty ?? '');
         this.name.set('');
         this.asking.set(false);
       },
