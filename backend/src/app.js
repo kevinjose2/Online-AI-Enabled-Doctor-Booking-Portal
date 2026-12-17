@@ -4,6 +4,7 @@ import cors from 'cors';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { requireAuth } from './auth.js';
+import { triage } from './ml/triage.js';
 import { adminRoutes } from './routes/admin.js';
 import { appointmentRoutes } from './routes/appointments.js';
 import { authRoutes } from './routes/auth.js';
@@ -21,7 +22,7 @@ const limit = (minutes, max) =>
     message: { error: 'Too many attempts. Please try again later.' },
   });
 
-/** ctx = { db, jwtSecret, frontendOrigin, suggest, authLimit } */
+/** ctx = { db, jwtSecret, frontendOrigin, suggest, assist, authLimit } */
 export function createApp(ctx) {
   const app = express();
   app.disable('x-powered-by');
@@ -36,15 +37,37 @@ export function createApp(ctx) {
   app.use('/api/appointments', appointmentRoutes(ctx));
   app.use('/api/admin', adminRoutes(ctx));
 
-  app.post('/api/suggest-specialty', limit(60, 20), requireAuth(ctx, 'patient'), async (req, res) => {
-    if (!ctx.suggest) throw new HttpError(503, 'The AI suggestion is switched off');
-    const { text } = parse(schemas.suggestion, req.body);
+  // First the own network in ml/triage.js, which runs on this server. The text is only sent to
+  // Claude when the network is unsure and the patient has agreed.
+  app.post('/api/suggest-specialty', limit(60, 60), requireAuth(ctx, 'patient'), async (req, res) => {
+    const { text, allowAi } = parse(schemas.suggestion, req.body);
+    const own = triage(text);
+    if (own.confident) {
+      const { specialty, urgent, because } = own;
+      return res.json({ specialty, urgent, because, source: 'local' });
+    }
+    if (ctx.suggest && allowAi) {
+      try {
+        const answer = await ctx.suggest(text);
+        const urgent = answer.urgent || own.urgent;
+        return res.json({ specialty: answer.specialty, urgent, because: [], source: 'claude' });
+      } catch (error) {
+        // Log only the error type: the text may contain health information.
+        console.error('AI suggestion failed:', error.name);
+      }
+    }
+    res.json({ specialty: null, urgent: own.urgent, because: [], source: 'unsure' });
+  });
+
+  app.post('/api/assistant', limit(60, 30), requireAuth(ctx, 'patient'), async (req, res) => {
+    if (!ctx.assist) throw new HttpError(503, 'The assistant is switched off');
+    const { messages } = parse(schemas.chat, req.body);
     try {
-      res.json(await ctx.suggest(text));
+      const { reply, proposal } = await ctx.assist(ctx.db, messages);
+      res.json({ reply, proposal, urgent: triage(messages.at(-1).text).urgent });
     } catch (error) {
-      // Log only the error type: the text may contain health information.
-      console.error('AI suggestion failed:', error.name);
-      throw new HttpError(502, 'No suggestion available. Please choose a specialty yourself.');
+      console.error('Assistant failed:', error.name);
+      throw new HttpError(502, 'The assistant is not available. Please use the doctor list.');
     }
   });
 

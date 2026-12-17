@@ -6,6 +6,15 @@ export interface User { id: string; name: string; email: string; role: Role }
 export interface Session { token: string; user: User }
 export interface Doctor { id: string; name: string; specialty: string; bio: string }
 export interface Day { date: string; times: string[] }
+export interface Slot { date: string; time: string }
+export interface Suggestion {
+  specialty: string | null;
+  urgent: boolean;
+  because: string[];
+  source: 'local' | 'claude' | 'unsure';
+}
+export interface ChatMessage { role: 'user' | 'assistant'; text: string }
+export interface Proposal extends Slot { doctorId: string; doctorName: string; specialty: string }
 export interface OpeningBlock { weekday: number; start: string; end: string }
 export interface Patient { id: string; name: string; email: string }
 export interface Appointment {
@@ -37,8 +46,11 @@ export class Api {
   doctor = (id: string) => this.http.get<Doctor>(`/api/doctors/${id}`);
   slots = (id: string, from: string, days: number) =>
     this.http.get<Day[]>(`/api/doctors/${id}/slots`, { params: { from, days } });
-  suggest = (text: string) =>
-    this.http.post<{ specialty: string; urgent: boolean }>('/api/suggest-specialty', { text });
+  recommendedTimes = (id: string) => this.http.get<Slot[]>(`/api/doctors/${id}/recommended-times`);
+  suggest = (text: string, allowAi: boolean) =>
+    this.http.post<Suggestion>('/api/suggest-specialty', { text, allowAi });
+  chat = (messages: ChatMessage[]) =>
+    this.http.post<{ reply: string; proposal: Proposal | null; urgent: boolean }>('/api/assistant', { messages });
 
   appointments = () => this.http.get<Appointment[]>('/api/appointments');
   book = (body: { doctorId: string; date: string; time: string; reason: string }) =>

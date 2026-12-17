@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { requireAuth } from '../auth.js';
-import { addDays, slotsForDay } from '../slots.js';
+import { freeTimes } from '../free-times.js';
+import { recommendTimes } from '../recommendations.js';
+import { clinicNow } from '../slots.js';
 import { HttpError, SPECIALTIES, parse, parseId, schemas } from '../validation.js';
 
 const publicDoctor = ({ _id, name, specialty, bio }) => ({ id: _id, name, specialty, bio });
@@ -8,7 +10,6 @@ const publicDoctor = ({ _id, name, specialty, bio }) => ({ id: _id, name, specia
 export function doctorRoutes(ctx) {
   const router = Router();
   const doctors = ctx.db.collection('doctors');
-  const appointments = ctx.db.collection('appointments');
 
   router.get('/', async (req, res) => {
     const filter = SPECIALTIES.includes(req.query.specialty)
@@ -42,19 +43,16 @@ export function doctorRoutes(ctx) {
     const doctor = await doctors.findOne({ _id: parseId(req.params.id) });
     if (!doctor) throw new HttpError(404, 'Doctor not found');
 
-    const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
-    const booked = await appointments
-      .find({ doctorId: doctor._id, status: 'booked', date: { $in: dates } })
-      .project({ date: 1, time: 1 })
-      .toArray();
-    const taken = new Set(booked.map((a) => `${a.date} ${a.time}`));
+    res.json(await freeTimes(ctx.db, doctor, from, days));
+  });
 
-    res.json(
-      dates.map((date) => ({
-        date,
-        times: slotsForDay(doctor.availability, date).filter((t) => !taken.has(`${date} ${t}`)),
-      })),
-    );
+  // Up to three free times that fit the patient's earlier bookings.
+  router.get('/:id/recommended-times', requireAuth(ctx, 'patient'), async (req, res) => {
+    const doctor = await doctors.findOne({ _id: parseId(req.params.id) });
+    if (!doctor) throw new HttpError(404, 'Doctor not found');
+    const days = await freeTimes(ctx.db, doctor, clinicNow().date, 14);
+    const slots = days.flatMap(({ date, times }) => times.map((time) => ({ date, time })));
+    res.json(await recommendTimes(ctx.db, req.user._id, doctor._id, slots));
   });
 
   return router;

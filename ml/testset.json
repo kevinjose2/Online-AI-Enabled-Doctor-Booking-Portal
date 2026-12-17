@@ -1,0 +1,627 @@
+[
+ {
+  "text": "I've been coughing and sneezing since Monday and feel rubbish",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "Need my yearly physical",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "My boss wants a doctor's note because I was ill",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "I'm exhausted even though I sleep nine hours",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "I threw up twice last night after dinner",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "Can I get jabs before my trip to Kenya?",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "My tablets are running out and I need more",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "Temperature of 38.5 and everything hurts",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "It stings when I go to the toilet",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "I'd like my iron levels checked",
+  "specialty": "General Practice",
+  "urgent": false
+ },
+ {
+  "text": "Sometimes my heart thumps so hard I can hear it",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "The pharmacy measured 170 over 100",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "I get breathless walking uphill, my dad had bypass surgery",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "My watch says my pulse is irregular",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "My feet and ankles puff up by the evening",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "I had a heart attack in spring and need a check",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "My cholesterol has been high for years",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "My heartbeat feels like it pauses and then jumps",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "I was told I have a leaky valve",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "My resting pulse is over 110",
+  "specialty": "Cardiology",
+  "urgent": false
+ },
+ {
+  "text": "There are red itchy patches on my elbows",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "My mole looks bigger than last summer",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "I'm 25 and still get spots on my chin",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "My hands crack and bleed every winter",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "I'm losing clumps of hair in the shower",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "My toenail has gone yellow and thick",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "I get bumps on my skin whenever I touch my cat",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "Something rough is growing on my thumb",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "My scalp is flaky and itches",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "The skin on my neck is scaly",
+  "specialty": "Dermatology",
+  "urgent": false
+ },
+ {
+  "text": "My head throbs on one side and light makes it worse",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "My left hand keeps falling asleep",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "My grandmother keeps forgetting our names",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "My hand shakes when I hold a cup",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "I had an epileptic fit two years ago and need a check",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "I lose my balance for no reason",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "I get zigzag lines before a headache",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "My legs feel numb after walking",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "I blacked out twice this month",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "Electric shock feelings shoot through my face",
+  "specialty": "Neurology",
+  "urgent": false
+ },
+ {
+  "text": "I twisted my foot playing basketball",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My back kills me after work",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "I can't lift my arm above my head",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My knee clicks and swells after jogging",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My fingers are stiff every morning and the joints ache",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My hip hurts when I climb stairs",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "I think I pulled a muscle in my calf",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My cast comes off next week",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "Pain shoots from my lower spine into my leg",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My wrist hurts when I do push-ups",
+  "specialty": "Orthopaedics",
+  "urgent": false
+ },
+ {
+  "text": "My little girl has had a temperature since last night",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "Our newborn needs his first check",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "My toddler keeps pulling at his ear",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "My 3-year-old has spots all over",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "When should my baby get her vaccines?",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "My son is much smaller than the other kids in his class",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "Our baby spits up after every bottle",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "My 5 year old has a barking cough",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "My daughter is seven and still wets the bed",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "My kid refuses to eat",
+  "specialty": "Paediatrics",
+  "urgent": false
+ },
+ {
+  "text": "I'm eight weeks pregnant and want a scan",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "My period is two weeks late",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I'd like to switch to a different pill",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I get terrible cramps every month",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I found a small lump while checking my breasts",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I'm 51 and keep having hot flashes",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "We have been trying for a baby for a year",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I need my smear done",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I'm spotting between my periods",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "I want an IUD",
+  "specialty": "Gynaecology",
+  "urgent": false
+ },
+ {
+  "text": "My ear hurts when I fly",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "It hurts to swallow and my tonsils are huge",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "I can't breathe through my nose at night",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "There's a constant whistling sound in my ear",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "My wife says I snore terribly",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "I get nosebleeds almost every day",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "I can't smell anything since my cold",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "My voice has been croaky for weeks",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "I have to turn the TV up louder and louder",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "My face hurts around my nose and cheeks when I bend down",
+  "specialty": "ENT",
+  "urgent": false
+ },
+ {
+  "text": "I can't read road signs any more",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "My eyes are red and sticky when I wake up",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "I see little black dots moving around",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "I think I need stronger glasses",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "My contact lenses scratch",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "My eyelid is swollen and sore",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "Headlights at night dazzle me badly",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "My eyes burn after a day at the computer",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "Letters look fuzzy when I read",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "My mother had glaucoma and I want to be tested",
+  "specialty": "Ophthalmology",
+  "urgent": false
+ },
+ {
+  "text": "I can't stop worrying about everything",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I haven't felt joy in months",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "My heart races and I panic in crowded shops",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I'm completely burned out",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I can't get out of bed, everything feels pointless",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I drink too much and want to stop",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I keep checking the stove twenty times",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I have nightmares since the accident",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I can't focus on anything and think I have ADHD",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "I'm scared of meeting people",
+  "specialty": "Psychiatry",
+  "urgent": false
+ },
+ {
+  "text": "My chest feels like an elephant is sitting on it and my arm hurts",
+  "specialty": "Cardiology",
+  "urgent": true
+ },
+ {
+  "text": "My husband's mouth is hanging down on one side and he talks funny",
+  "specialty": "Neurology",
+  "urgent": true
+ },
+ {
+  "text": "I took a whole pack of painkillers",
+  "specialty": "General Practice",
+  "urgent": true
+ },
+ {
+  "text": "I don't want to be alive anymore",
+  "specialty": "Psychiatry",
+  "urgent": true
+ },
+ {
+  "text": "I can hardly get any air",
+  "specialty": "General Practice",
+  "urgent": true
+ },
+ {
+  "text": "My baby is floppy and I can't wake her",
+  "specialty": "Paediatrics",
+  "urgent": true
+ },
+ {
+  "text": "There is blood when I cough",
+  "specialty": "General Practice",
+  "urgent": true
+ },
+ {
+  "text": "I'm pregnant and bleeding a lot",
+  "specialty": "Gynaecology",
+  "urgent": true
+ },
+ {
+  "text": "My throat is swelling up after I ate peanuts",
+  "specialty": "General Practice",
+  "urgent": true
+ },
+ {
+  "text": "I suddenly can't see anything on my right eye",
+  "specialty": "Ophthalmology",
+  "urgent": true
+ },
+ {
+  "text": "I got the worst headache ever out of nowhere",
+  "specialty": "Neurology",
+  "urgent": true
+ },
+ {
+  "text": "My dad collapsed and doesn't respond",
+  "specialty": "General Practice",
+  "urgent": true
+ },
+ {
+  "text": "I want to hurt myself",
+  "specialty": "Psychiatry",
+  "urgent": true
+ },
+ {
+  "text": "My child swallowed cleaning fluid",
+  "specialty": "Paediatrics",
+  "urgent": true
+ },
+ {
+  "text": "The wound keeps bleeding heavily and won't stop",
+  "specialty": "General Practice",
+  "urgent": true
+ },
+ {
+  "text": "Can you recommend a good restaurant nearby?",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "My bike has a flat tyre",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "How do I change my email address?",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "What's the capital of France?",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "I'd like to sell my sofa",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "Is the practice open on Sundays?",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "lorem ipsum dolor sit amet",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "Write me a poem about the sea",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "Do you have parking?",
+  "specialty": null,
+  "urgent": false
+ },
+ {
+  "text": "The wifi is really slow today",
+  "specialty": null,
+  "urgent": false
+ }
+]

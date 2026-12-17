@@ -45,7 +45,16 @@ export const schemas = {
       )
       .max(21),
   }),
-  suggestion: z.object({ text: z.string().trim().min(5).max(500) }),
+  suggestion: z.object({ text: z.string().trim().min(5).max(500), allowAi: z.boolean().default(false) }),
+  // The chat is sent with every request, because the server does not store it.
+  chat: z.object({
+    messages: z
+      .array(z.object({ role: z.enum(['user', 'assistant']), text: z.string().trim().min(1).max(1000) }))
+      .min(1)
+      .max(20)
+      .refine((m) => m.every((x, i) => x.role === (i % 2 ? 'assistant' : 'user')), 'Invalid order')
+      .refine((m) => m.length % 2 === 1, 'The last message must be from the user'),
+  }),
   slotQuery: z.object({ from: date, days: z.coerce.number().int().min(1).max(31).default(7) }),
 };
 

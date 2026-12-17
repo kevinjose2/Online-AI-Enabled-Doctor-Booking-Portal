@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { Api, Day, Doctor, errorText } from '../core/api';
+import { Api, Day, Doctor, Slot, errorText } from '../core/api';
 import { Auth } from '../core/auth';
 
 const DAYS = 7;
@@ -16,6 +16,18 @@ const MAX_WEEK = 4;
       <h1>{{ d.name }}</h1>
       <p class="specialty">{{ d.specialty }}</p>
       <p>{{ d.bio }}</p>
+
+      @if (recommended().length) {
+        <h2>Suggested for you</h2>
+        <div class="suggested">
+          @for (s of recommended(); track s.date + s.time) {
+            <button class="slot" [attr.aria-pressed]="isChosen(s.date, s.time)" (click)="choose(s.date, s.time)">
+              {{ s.date | date: 'EEE, d MMM' }} at {{ s.time }}
+            </button>
+          }
+        </div>
+        <p class="hint">These suggestions learn from the times you book.</p>
+      }
 
       <div class="week-nav">
         <button class="quiet" (click)="move(-1)" [disabled]="week() === 0">Earlier</button>
@@ -62,6 +74,7 @@ export class DoctorPage implements OnInit {
   lastWeek = MAX_WEEK;
   doctor = signal<Doctor | null>(null);
   days = signal<Day[]>([]);
+  recommended = signal<Slot[]>([]);
   week = signal(0);
   chosen = signal<{ date: string; time: string } | null>(null);
   reason = '';
@@ -74,6 +87,13 @@ export class DoctorPage implements OnInit {
       error: (e) => this.error.set(errorText(e)),
     });
     this.loadWeek();
+    this.loadRecommended();
+  }
+
+  loadRecommended() {
+    if (this.auth.user()?.role !== 'patient') return;
+    // Only an extra: without it, patients still see all free times.
+    this.api.recommendedTimes(this.id()).subscribe({ next: (s) => this.recommended.set(s), error: () => {} });
   }
 
   loadWeek() {
@@ -112,6 +132,7 @@ export class DoctorPage implements OnInit {
         this.chosen.set(null);
         this.error.set(errorText(e));
         this.loadWeek();
+        this.loadRecommended();
       },
     });
   }

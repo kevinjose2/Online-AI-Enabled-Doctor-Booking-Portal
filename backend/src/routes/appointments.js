@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAuth } from '../auth.js';
+import { learnFromBooking } from '../recommendations.js';
 import { clinicNow, slotsForDay } from '../slots.js';
 import { HttpError, parse, parseId, schemas } from '../validation.js';
 
@@ -41,6 +42,12 @@ export function appointmentRoutes(ctx) {
           ? 'You already have an appointment at this time'
           : 'Someone has just booked this time. Please choose another one.',
       );
+    }
+    try {
+      await learnFromBooking(ctx.db, appointment);
+    } catch (error) {
+      // The appointment is already booked. Learning is only an extra.
+      console.error('Learning from a booking failed:', error.name);
     }
     res.status(201).json(view(appointment));
   });
