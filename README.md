@@ -156,9 +156,9 @@ The 21 tests cover login, roles, free times, simultaneous bookings, privacy betw
 | POST, DELETE | `/api/admin/doctors`      | admin           |
 | GET, DELETE  | `/api/admin/patients`     | admin           |
 
-## Built with Claude
+## Supported with Claude Assistant
 
-I created the original fitness club app and decided what the rebuild should become. [Claude](https://claude.ai), Anthropic's AI assistant, supported the rebuild in December 2026:
+
 
 | Area                    | How Claude helped                                                                                   |
 |-------------------------|-----------------------------------------------------------------------------------------------------|
