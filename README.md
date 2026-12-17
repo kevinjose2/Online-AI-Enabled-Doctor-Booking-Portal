@@ -133,7 +133,7 @@ cd backend
 npm test
 ```
 
-The 22 tests cover login, roles, free times, simultaneous bookings, privacy between patients, the specialty network (same results as PyTorch, minimum quality), the time suggestions and the assistant (with a replacement for the real model). They use a temporary database and delete it afterwards. GitHub Actions runs them on every push and also builds the frontend. There are no automated frontend tests yet.
+The 21 tests cover login, roles, free times, simultaneous bookings, privacy between patients, the specialty network (same results as PyTorch, minimum quality), the time suggestions and the assistant (with a replacement for the real model). They use a temporary database and delete it afterwards. GitHub Actions runs them on every push and also builds the frontend. There are no automated frontend tests yet.
 
 ## API
 
